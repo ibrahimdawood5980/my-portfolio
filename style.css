@@ -263,11 +263,12 @@ main,
     }
 }
 
-/* HIDE BUTTONS ON MOBILE */
-@media (max-width: 680px) {
-    .site-header .nav-actions,
-    .site-header .nav-button,
-    .site-header .btn {
+
+/* HIDE LET'S TALK BUTTON ON MOBILE */
+@media screen and (max-width: 680px) {
+    .site-header .header-cta {
         display: none !important;
+        visibility: hidden !important;
     }
 }
+
