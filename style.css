@@ -229,3 +229,36 @@ main,
     position: relative;
     z-index: 1;
 }
+
+/* FINAL MOBILE NAVIGATION FIX */
+.site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 99999 !important;
+    isolation: isolate;
+}
+
+.site-header .nav-links {
+    z-index: 99999 !important;
+}
+
+@media (max-width: 680px) {
+    .site-header {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 99999 !important;
+    }
+
+    .site-header .nav-links {
+        position: absolute !important;
+        top: 68px !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 99999 !important;
+        background: #08152b !important;
+    }
+
+    .site-header .nav-links.open {
+        display: flex !important;
+    }
+}
