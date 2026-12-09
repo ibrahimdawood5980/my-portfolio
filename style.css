@@ -262,3 +262,12 @@ main,
         display: flex !important;
     }
 }
+
+/* HIDE BUTTONS ON MOBILE */
+@media (max-width: 680px) {
+    .site-header .nav-actions,
+    .site-header .nav-button,
+    .site-header .btn {
+        display: none !important;
+    }
+}
