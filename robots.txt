@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ibrahimdawood5980.github.io/my-portfolio/sitemap.xml
+Sitemap: https://ibrahim-dawood.vercel.app/sitemap.xml
