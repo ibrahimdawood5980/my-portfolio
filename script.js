@@ -205,7 +205,7 @@ animateParticles();
     title.textContent = stage[0];
     description.textContent = stage[1];
     points.replaceChildren(...stage[2].map(text => { const li=document.createElement("li"); li.textContent=text; return li; }));
-    visual.innerHTML = visuals[active];
+    if (window.updateJourney3D) { window.updateJourney3D(active); } else { visual.innerHTML = visuals[active]; }
     root.querySelector("#journey-panel").setAttribute("aria-labelledby", tabs[active].id);
     link.textContent = stage[3];
     link.href = stage[4] || "#journey";
