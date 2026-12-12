@@ -377,3 +377,93 @@ main,
 @media(max-width:900px){.journey-tabs-layout{grid-template-columns:minmax(245px,.82fr) minmax(0,1.18fr);gap:14px}.journey-tab{grid-template-columns:44px minmax(0,1fr) 14px;gap:9px;padding:11px;min-height:84px}.journey-tab-icon{width:42px;height:42px;font-size:19px}.journey-tab-copy strong{font-size:12px}.journey-tab-copy small{font-size:10px}.journey-detail-body{padding:19px}.journey-visual{min-height:195px}}
 @media(max-width:680px){.journey-tabs-layout{grid-template-columns:1fr;gap:15px}.journey-tab-list{grid-template-columns:1fr 1fr;gap:9px}.journey-tab{min-height:92px;grid-template-columns:37px minmax(0,1fr);gap:8px;padding:10px}.journey-tab-icon{width:36px;height:36px;border-radius:10px;font-size:16px}.journey-tab-copy strong{font-size:11px}.journey-tab-copy small{font-size:9px}.journey-tab-arrow{display:none}.journey-visual{min-height:165px}.journey-detail-body{padding:17px}.journey-detail-points{grid-template-columns:1fr;gap:8px}.journey-detail-footer{align-items:flex-start;flex-direction:column}.journey-detail-controls{width:100%;justify-content:space-between}}
 @media(max-width:390px){.journey-tab-list{grid-template-columns:1fr}.journey-tab{min-height:75px;grid-template-columns:42px minmax(0,1fr) 14px}.journey-tab-icon{width:40px;height:40px}.journey-tab-arrow{display:block}}
+
+
+/* JOURNEY RIGHT PANEL — animated SVG treatment only */
+.journey-detail{
+  position:relative;
+  isolation:isolate;
+  border-color:#2365a2;
+  background:linear-gradient(145deg,#0b1930 0%,#081326 58%,#0b2040 100%);
+  box-shadow:0 24px 70px #00102b88, inset 0 1px 0 #7bcaff18;
+}
+.journey-detail:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:linear-gradient(115deg,transparent 20%,#168dff0a 48%,transparent 72%);
+  background-size:220% 100%;
+  animation:journey-panel-sheen 8s ease-in-out infinite;
+}
+.journey-visual{
+  position:relative;
+  isolation:isolate;
+  min-height:265px;
+  overflow:hidden;
+  border-bottom:1px solid #2a5b8c;
+  background:
+    radial-gradient(ellipse at 50% 55%,#087cff30 0%,#087cff0b 42%,transparent 72%),
+    linear-gradient(135deg,#08172d,#0a1d39 55%,#071326);
+}
+.journey-visual:before,
+.journey-visual:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:50%;top:50%;
+  width:310px;height:150px;
+  border:1px solid #27baff45;
+  border-radius:50%;
+  transform:translate(-50%,-50%) rotate(-18deg);
+  box-shadow:0 0 22px #087cff20,inset 0 0 22px #087cff12;
+  animation:journey-orbit 12s linear infinite;
+}
+.journey-visual:after{
+  width:390px;height:185px;
+  border-color:#8a7bff32;
+  transform:translate(-50%,-50%) rotate(35deg);
+  animation-duration:18s;
+  animation-direction:reverse;
+}
+.journey-visual svg{
+  position:relative;
+  z-index:1;
+  max-height:275px;
+  overflow:visible;
+  filter:drop-shadow(0 0 10px #087cff28);
+  animation:journey-svg-enter .65s cubic-bezier(.2,.75,.25,1) both,journey-svg-float 6s ease-in-out .65s infinite;
+}
+.journey-visual svg ellipse{
+  stroke-dasharray:16 12;
+  animation:journey-svg-dash 16s linear infinite;
+  transform-box:fill-box;
+  transform-origin:center;
+}
+.journey-visual svg rect[stroke],
+.journey-visual svg path[stroke]{
+  stroke-dasharray:520;
+  stroke-dashoffset:0;
+  animation:journey-svg-outline 5.5s ease-in-out infinite alternate;
+}
+.journey-visual svg circle{
+  filter:drop-shadow(0 0 5px currentColor);
+  animation:journey-svg-pulse 2.8s ease-in-out infinite;
+}
+.journey-visual svg circle:nth-of-type(2n){animation-delay:.7s}
+.journey-visual svg text{filter:drop-shadow(0 0 5px #27baff35)}
+.journey-detail-body{position:relative;z-index:1;background:linear-gradient(180deg,#0a193000,#07132655)}
+.journey-detail-kicker{color:#62d4ff;text-shadow:0 0 14px #168dff65}
+.journey-detail-line{background:linear-gradient(90deg,#31baff80,#735dff40,transparent)}
+.journey-detail-points li:before{box-shadow:0 0 12px #087eff75}
+@keyframes journey-panel-sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes journey-orbit{from{rotate:0deg}to{rotate:360deg}}
+@keyframes journey-svg-enter{from{opacity:0;transform:translateY(13px) scale(.96);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes journey-svg-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes journey-svg-dash{to{stroke-dashoffset:-280}}
+@keyframes journey-svg-outline{0%{stroke-dashoffset:120}100%{stroke-dashoffset:0}}
+@keyframes journey-svg-pulse{0%,100%{opacity:.78}50%{opacity:1;filter:drop-shadow(0 0 9px #35caff)}}
+@media(prefers-reduced-motion:reduce){
+  .journey-detail:before,.journey-visual:before,.journey-visual:after,.journey-visual svg,.journey-visual svg ellipse,.journey-visual svg rect[stroke],.journey-visual svg path[stroke],.journey-visual svg circle{animation:none!important}
+}
