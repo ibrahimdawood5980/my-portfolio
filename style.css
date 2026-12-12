@@ -467,3 +467,12 @@ main,
 @media(prefers-reduced-motion:reduce){
   .journey-detail:before,.journey-visual:before,.journey-visual:after,.journey-visual svg,.journey-visual svg ellipse,.journey-visual svg rect[stroke],.journey-visual svg path[stroke],.journey-visual svg circle{animation:none!important}
 }
+
+/* Three.js practical workstation */
+.journey-3d-stage{min-height:320px;height:320px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 68%,#173d63 0%,#0a1c32 47%,#06101f 100%);border-bottom:1px solid #254e75}
+#journey-3d-mount{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#journey-3d-mount canvas{display:block;width:100%;height:100%;outline:0}
+.journey-3d-caption{position:absolute;left:18px;right:18px;bottom:13px;z-index:2;display:flex;align-items:center;gap:9px;pointer-events:none;color:#b8d8f2;font:600 10px/1.3 'DM Sans',sans-serif;letter-spacing:1.6px;text-shadow:0 2px 8px #000}
+.journey-live-dot{width:7px;height:7px;border-radius:50%;background:#39d6ff;box-shadow:0 0 12px #39d6ff;flex:none}
+.journey-detail:before,.journey-visual:before,.journey-visual:after{display:none!important}
+@media(max-width:680px){.journey-3d-stage{height:260px;min-height:260px}}
