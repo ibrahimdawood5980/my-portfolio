@@ -295,3 +295,20 @@ main,
     will-change: auto;
   }
 }
+
+
+/* Hero code symbol floating motion */
+.hero-art .hero-symbol {
+  animation: hero-symbol-float 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes hero-symbol-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .hero-symbol {
+    animation: none !important;
+    will-change: auto;
+  }
+}
