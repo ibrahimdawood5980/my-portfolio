@@ -486,3 +486,7 @@ main,
 html::-webkit-scrollbar-button,
 body::-webkit-scrollbar-button,
 *::-webkit-scrollbar-button{display:none!important;width:0!important;height:0!important}
+
+
+/* Static My Services links — no hover popup */
+.footer-service-links{display:flex;flex-direction:column;gap:7px}.footer-service-link{display:flex;align-items:center;gap:10px;min-height:34px;padding:7px 10px;border:1px solid #294a77;border-radius:8px;background:linear-gradient(120deg,#102344,#09152a);color:#c4d0e5;font-size:12px;transition:background .2s,border-color .2s,color .2s}.footer-service-link>span{width:20px;text-align:center;color:#54bdff;font-size:15px}.footer-service-link>b{margin-left:auto;color:#91a4c2;font-size:18px;font-weight:400}.footer-service-link:hover{background:#16345a;border-color:#38baff;color:#fff}.footer-service-link:hover>b{color:#54bdff}
