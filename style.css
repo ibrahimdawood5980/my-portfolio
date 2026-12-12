@@ -272,3 +272,26 @@ main,
     }
 }
 
+
+
+/* Hero technology labels: subtle vertical floating motion */
+.hero-art .floating-tag {
+  animation: hero-label-float 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-art .tag-html { animation-delay: 0s; }
+.hero-art .tag-css  { animation-delay: -1.2s; }
+.hero-art .tag-js   { animation-delay: -2.4s; }
+
+@keyframes hero-label-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .floating-tag {
+    animation: none !important;
+    will-change: auto;
+  }
+}
