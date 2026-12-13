@@ -230,41 +230,65 @@ animateParticles();
 })();
 
 
-/* GOHIGHLEVEL PROJECT CAROUSEL */
+/* PREMIUM GOHIGHLEVEL 3D COVERFLOW */
 (() => {
   const root=document.querySelector("[data-ghl-carousel]");
   if(!root) return;
   const track=root.querySelector("[data-ghl-track]");
-  const slides=[...track.children];
+  const slides=[...track.querySelectorAll("[data-ghl-slide]")];
   const dotsRoot=root.querySelector("[data-ghl-dots]");
   const count=root.querySelector("[data-ghl-count]");
+  const progress=root.querySelector("[data-ghl-progress]");
   const prev=root.querySelector("[data-ghl-prev]");
   const next=root.querySelector("[data-ghl-next]");
   let active=0;
+  const loaded=new Set();
   slides.forEach((slide,index)=>{
     const dot=document.createElement("button");
-    dot.type="button";
-    dot.className="ghl-dot";
+    dot.type="button";dot.className="ghl-dot";
     dot.setAttribute("aria-label","Show GHL project "+(index+1));
     dot.addEventListener("click",()=>show(index));
     dotsRoot.append(dot);
+    slide.addEventListener("click",event=>{
+      if(!slide.classList.contains("is-active") && !event.target.closest("a")) show(index);
+    });
   });
   const dots=[...dotsRoot.children];
+  function loadPreview(index){
+    if(loaded.has(index)) return;
+    const slide=slides[index],viewport=slide.querySelector("[data-ghl-viewport]");
+    const frame=document.createElement("iframe");
+    frame.src=slide.dataset.url;
+    frame.title="Live GoHighLevel project "+(index+1);
+    frame.loading="lazy";
+    frame.referrerPolicy="strict-origin-when-cross-origin";
+    frame.setAttribute("allow","fullscreen");
+    viewport.replaceChildren(frame);
+    loaded.add(index);
+  }
   function show(index){
     active=(index+slides.length)%slides.length;
-    track.style.transform="translateX(-"+(active*100)+"%)";
-    dots.forEach((dot,i)=>{
-      dot.classList.toggle("is-active",i===active);
-      dot.setAttribute("aria-current",i===active?"true":"false");
+    slides.forEach((slide,i)=>{
+      const delta=(i-active+slides.length)%slides.length;
+      slide.classList.remove("is-active","is-prev","is-next","is-hidden-left","is-hidden-right");
+      if(delta===0){slide.classList.add("is-active");slide.setAttribute("aria-hidden","false");}
+      else if(delta===1){slide.classList.add("is-next");slide.setAttribute("aria-hidden","true");}
+      else if(delta===slides.length-1){slide.classList.add("is-prev");slide.setAttribute("aria-hidden","true");}
+      else {slide.classList.add(delta<slides.length/2?"is-hidden-right":"is-hidden-left");slide.setAttribute("aria-hidden","true");}
     });
+    loadPreview(active);
+    dots.forEach((dot,i)=>{dot.classList.toggle("is-active",i===active);dot.setAttribute("aria-current",i===active?"true":"false");});
     count.innerHTML=String(active+1).padStart(2,"0")+" <i>/</i> "+String(slides.length).padStart(2,"0");
-    prev.disabled=false; next.disabled=false;
+    progress.style.width=((active+1)/slides.length*100)+"%";
   }
   prev.addEventListener("click",()=>show(active-1));
   next.addEventListener("click",()=>show(active+1));
   root.addEventListener("keydown",event=>{
-    if(event.key==="ArrowLeft") show(active-1);
-    if(event.key==="ArrowRight") show(active+1);
+    if(event.key==="ArrowLeft"){event.preventDefault();show(active-1);}
+    if(event.key==="ArrowRight"){event.preventDefault();show(active+1);}
   });
+  let touchX=0;
+  track.addEventListener("touchstart",event=>{touchX=event.changedTouches[0].clientX;},{passive:true});
+  track.addEventListener("touchend",event=>{const dx=event.changedTouches[0].clientX-touchX;if(Math.abs(dx)>55)show(active+(dx<0?1:-1));},{passive:true});
   show(0);
 })();
