@@ -494,3 +494,44 @@ body::-webkit-scrollbar-button,
 
 /* My Services uses the same simple text-link layout as Quick Links */
 .footer-service-links{display:flex;flex-direction:column;gap:0}.footer-service-links a{display:flex;align-items:center;gap:12px;margin:0 0 13px;padding:0;border:0;border-radius:0;background:none;color:#c4d0e5;font-size:13px;line-height:1.4;transition:color .2s,transform .2s}.footer-service-links a:before{content:'›';color:#38baff;font-size:23px;line-height:1}.footer-service-links a:hover{color:#54bdff;transform:translateX(4px)}
+
+
+/* GOHIGHLEVEL PROJECT CAROUSEL */
+.ghl-carousel{position:relative;margin-top:8px}
+.ghl-carousel-stage{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:16px}
+.ghl-carousel-window{overflow:hidden;border-radius:18px}
+.ghl-carousel-track{display:flex;transition:transform .55s cubic-bezier(.2,.75,.25,1);will-change:transform}
+.ghl-slide{flex:0 0 100%;width:100%;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);grid-template-rows:1fr;align-items:stretch;min-height:330px;border-color:#24558a;background:linear-gradient(125deg,#0c1c36,#0a1428 72%);box-shadow:0 18px 55px #00102b80}
+.ghl-slide .project-index{top:18px;left:18px}
+.ghl-slide .mini-preview{height:100%;min-height:330px;position:relative;isolation:isolate;gap:12px;background:radial-gradient(circle at 50% 42%,#174f82,#0a1931 72%);border-right:1px solid #24466e}
+.ghl-slide .mini-preview:before{width:260px;height:260px;border-color:#3dafff55}
+.ghl-slide .mini-preview b{font-size:clamp(62px,9vw,112px);text-shadow:0 0 32px #168dff66}
+.ghl-slide .mini-preview span{font-size:15px;letter-spacing:2px;text-transform:uppercase}
+.ghl-slide .mini-preview i{height:7px;width:36%;max-width:230px}
+.ghl-slide .mini-preview i:nth-of-type(2){width:24%;opacity:.38}
+.ghl-slide .project-meta{align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:25px;padding:38px 30px}
+.ghl-slide .project-meta strong{font:700 clamp(22px,3vw,30px) "Space Grotesk";line-height:1.2}
+.ghl-slide .project-meta small{font-size:12px;margin-top:8px}
+.ghl-slide .open-icon{width:auto;height:auto;padding:11px 18px;border-radius:30px;background:linear-gradient(100deg,#0876ff,#05b9f1);border:0;color:white;font-size:13px}
+.ghl-arrow{width:44px;height:44px;border-radius:50%;border:1px solid #2a659a;background:#0b1e39;color:#7bd5ff;font-size:30px;line-height:1;cursor:pointer;transition:.2s}
+.ghl-arrow:hover{background:#087bdb;color:#fff;box-shadow:0 0 25px #087bdb55}
+.ghl-carousel-footer{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:20px}
+.ghl-dots{display:flex;align-items:center;justify-content:center;gap:8px}
+.ghl-dot{width:7px;height:7px;border:0;border-radius:10px;background:#34516f;padding:0;cursor:pointer;transition:.25s}
+.ghl-dot.is-active{width:25px;background:linear-gradient(90deg,#168dff,#16c8ed);box-shadow:0 0 12px #168dff70}
+.ghl-count{font:700 12px "Space Grotesk";color:#d7eaff;letter-spacing:1px}
+.ghl-count i{font-style:normal;color:#6c83a4;margin:0 5px}
+@media(max-width:680px){
+ .ghl-carousel-stage{grid-template-columns:34px minmax(0,1fr) 34px;gap:6px}
+ .ghl-arrow{width:32px;height:32px;font-size:23px}
+ .ghl-slide{grid-template-columns:1fr;grid-template-rows:210px auto;min-height:0}
+ .ghl-slide .mini-preview{min-height:210px;border-right:0;border-bottom:1px solid #24466e}
+ .ghl-slide .mini-preview b{font-size:66px}
+ .ghl-slide .project-meta{padding:20px 22px;gap:14px}
+ .ghl-slide .project-meta strong{font-size:22px}
+ .ghl-carousel-footer{margin-top:15px;gap:12px}
+ .ghl-dots{gap:5px}
+ .ghl-dot{width:5px;height:5px}
+ .ghl-dot.is-active{width:17px}
+}
+@media(prefers-reduced-motion:reduce){.ghl-carousel-track{transition:none}}
