@@ -862,3 +862,16 @@ body::-webkit-scrollbar-button,
  .progress-brand-mark{min-height:110px;margin-top:14px;padding:14px 10px 6px}
  .progress-brand-mark img{width:88%;max-height:95px}
 }
+
+
+/* Give the brand logo more breathing room from the feature grid above */
+.progress-brand-mark{
+  margin-top:44px!important;
+  padding-top:30px!important;
+}
+@media(max-width:680px){
+  .progress-brand-mark{
+    margin-top:26px!important;
+    padding-top:20px!important;
+  }
+}
