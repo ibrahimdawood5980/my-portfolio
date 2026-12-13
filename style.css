@@ -828,3 +828,37 @@ body::-webkit-scrollbar-button,
  .big-picture-layout>.progress-card>.progress-feature-grid{grid-auto-rows:minmax(155px,auto)!important;gap:10px!important}
  .big-picture-layout>.progress-card .progress-feature{min-height:155px!important;padding:16px 10px!important}
 }
+
+
+/* Brand mark fills the unused lower area of the development progress card */
+.progress-brand-mark{
+  width:100%;
+  min-height:150px;
+  margin-top:22px;
+  padding:20px 24px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  box-sizing:border-box;
+  border-top:1px solid rgba(48,151,225,.22);
+  background:radial-gradient(ellipse at 50% 85%,rgba(20,135,255,.13),transparent 68%);
+}
+.progress-brand-mark:before{
+  content:"";
+  position:absolute;
+  left:18%;right:18%;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(45,183,255,.7),rgba(113,119,255,.55),transparent);
+}
+.progress-brand-mark img{
+  display:block;
+  width:min(78%,520px);
+  max-height:130px;
+  object-fit:contain;
+  filter:drop-shadow(0 0 18px rgba(35,157,255,.2));
+  opacity:.96;
+}
+@media(max-width:680px){
+ .progress-brand-mark{min-height:110px;margin-top:14px;padding:14px 10px 6px}
+ .progress-brand-mark img{width:88%;max-height:95px}
+}
