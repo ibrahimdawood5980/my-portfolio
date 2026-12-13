@@ -770,3 +770,39 @@ body::-webkit-scrollbar-button,
   .big-picture-portrait{order:2;min-height:390px}
   .focus-panel{order:3}
 }
+
+
+/* Fix Big Picture: let the six feature tiles use the full progress card width */
+.big-picture-layout{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)!important}
+.big-picture-layout>.progress-card{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  grid-column:1!important;
+  grid-row:1 / span 2!important;
+}
+.big-picture-layout>.progress-card>.progress-feature-grid{
+  display:grid!important;
+  width:100%!important;
+  max-width:none!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:16px!important;
+}
+.big-picture-layout>.progress-card .progress-feature{
+  width:100%!important;
+  min-width:0!important;
+  min-height:160px!important;
+  padding:18px 14px!important;
+}
+@media(max-width:900px){
+ .big-picture-layout{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)!important}
+ .big-picture-layout>.progress-card{grid-column:1!important;grid-row:1 / span 2!important}
+ .big-picture-layout>.progress-card>.progress-feature-grid{gap:10px!important}
+ .big-picture-layout>.progress-card .progress-feature{min-height:140px!important;padding:13px 9px!important}
+}
+@media(max-width:680px){
+ .big-picture-layout{display:flex!important;flex-direction:column!important}
+ .big-picture-layout>.progress-card{width:100%!important;order:1}
+ .big-picture-layout>.progress-card>.progress-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .big-picture-layout>.progress-card .progress-feature{min-height:130px!important}
+}
