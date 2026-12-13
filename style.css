@@ -500,7 +500,7 @@ body::-webkit-scrollbar-button,
 .ghl-showcase{position:relative;margin:18px 0 0;padding:22px 0 4px;overflow:hidden}
 .ghl-showcase-stage{height:540px;position:relative;perspective:1500px;perspective-origin:50% 44%;display:flex;align-items:center;justify-content:center;isolation:isolate}
 .ghl-stage-glow{position:absolute;width:56%;height:45%;bottom:5%;left:22%;background:radial-gradient(ellipse,#087bff2b 0%,#05c8f31b 35%,transparent 72%);filter:blur(35px);z-index:-1;pointer-events:none}
-.ghl-cover-track{position:relative;width:min(1100px,85vw);height:490px;transform-style:preserve-3d}
+.ghl-cover-track{position:relative;width:min(1200px,90vw);height:490px;transform-style:preserve-3d}
 .ghl-cover-slide{position:absolute;inset:0;overflow:hidden;border:1px solid #2b6da3;border-radius:18px;background:linear-gradient(145deg,#0c1c35,#081326);box-shadow:0 28px 85px #0009,0 0 35px #087bff20;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;opacity:0;pointer-events:none;display:grid;grid-template-rows:minmax(0,1fr) 142px;will-change:transform,opacity}
 .ghl-cover-slide.is-active{opacity:1;pointer-events:auto;z-index:5;transform:translate3d(0,0,100px) rotateY(0) scale(1);filter:none}
 .ghl-cover-slide.is-prev{opacity:.66;z-index:3;transform:translate3d(-68%,12px,-180px) rotateY(29deg) scale(.78);filter:brightness(.58);cursor:pointer}
@@ -529,7 +529,7 @@ body::-webkit-scrollbar-button,
 .ghl-showcase-arrow:hover{background:#087bdb;color:white;box-shadow:0 0 26px #087bdb66}
 .ghl-showcase-arrow:focus-visible,.ghl-dot:focus-visible{outline:2px solid #5edbff;outline-offset:4px}
 .ghl-prev{left:2%}.ghl-next{right:2%}
-.ghl-showcase-controls{max-width:1100px;margin:18px auto 0}
+.ghl-showcase-controls{max-width:1200px;margin:18px auto 0}
 .ghl-showcase-progress{height:2px;background:#1a3451;border-radius:5px;overflow:hidden}
 .ghl-showcase-progress span{display:block;width:9.09%;height:100%;background:linear-gradient(90deg,#168dff,#16c8ed);box-shadow:0 0 12px #168dff;transition:width .45s}
 .ghl-showcase-bottom{display:flex;align-items:center;gap:20px;padding-top:15px}
