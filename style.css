@@ -806,3 +806,25 @@ body::-webkit-scrollbar-button,
  .big-picture-layout>.progress-card>.progress-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
  .big-picture-layout>.progress-card .progress-feature{min-height:130px!important}
 }
+
+
+/* Big Picture — increase feature tile height to use the lower card space */
+.big-picture-layout>.progress-card>.progress-feature-grid{
+  grid-auto-rows:minmax(205px,auto)!important;
+  align-content:stretch!important;
+  gap:18px!important;
+}
+.big-picture-layout>.progress-card .progress-feature{
+  min-height:205px!important;
+  height:100%!important;
+  padding:24px 16px!important;
+  justify-content:center!important;
+}
+@media(max-width:900px){
+ .big-picture-layout>.progress-card>.progress-feature-grid{grid-auto-rows:minmax(180px,auto)!important}
+ .big-picture-layout>.progress-card .progress-feature{min-height:180px!important;padding:20px 12px!important}
+}
+@media(max-width:680px){
+ .big-picture-layout>.progress-card>.progress-feature-grid{grid-auto-rows:minmax(155px,auto)!important;gap:10px!important}
+ .big-picture-layout>.progress-card .progress-feature{min-height:155px!important;padding:16px 10px!important}
+}
