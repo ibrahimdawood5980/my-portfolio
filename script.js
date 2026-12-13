@@ -228,3 +228,43 @@ animateParticles();
   next.addEventListener("click",()=>selectStage(active+1));
   selectStage(0);
 })();
+
+
+/* GOHIGHLEVEL PROJECT CAROUSEL */
+(() => {
+  const root=document.querySelector("[data-ghl-carousel]");
+  if(!root) return;
+  const track=root.querySelector("[data-ghl-track]");
+  const slides=[...track.children];
+  const dotsRoot=root.querySelector("[data-ghl-dots]");
+  const count=root.querySelector("[data-ghl-count]");
+  const prev=root.querySelector("[data-ghl-prev]");
+  const next=root.querySelector("[data-ghl-next]");
+  let active=0;
+  slides.forEach((slide,index)=>{
+    const dot=document.createElement("button");
+    dot.type="button";
+    dot.className="ghl-dot";
+    dot.setAttribute("aria-label","Show GHL project "+(index+1));
+    dot.addEventListener("click",()=>show(index));
+    dotsRoot.append(dot);
+  });
+  const dots=[...dotsRoot.children];
+  function show(index){
+    active=(index+slides.length)%slides.length;
+    track.style.transform="translateX(-"+(active*100)+"%)";
+    dots.forEach((dot,i)=>{
+      dot.classList.toggle("is-active",i===active);
+      dot.setAttribute("aria-current",i===active?"true":"false");
+    });
+    count.innerHTML=String(active+1).padStart(2,"0")+" <i>/</i> "+String(slides.length).padStart(2,"0");
+    prev.disabled=false; next.disabled=false;
+  }
+  prev.addEventListener("click",()=>show(active-1));
+  next.addEventListener("click",()=>show(active+1));
+  root.addEventListener("keydown",event=>{
+    if(event.key==="ArrowLeft") show(active-1);
+    if(event.key==="ArrowRight") show(active+1);
+  });
+  show(0);
+})();
