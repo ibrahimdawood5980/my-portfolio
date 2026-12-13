@@ -647,3 +647,19 @@ body::-webkit-scrollbar-button,
   .progress-card{order:1}
   .big-picture-portrait img{object-position:center 18%}
 }
+
+
+/* BIG PICTURE: compact 3-by-2 feature tiles inside the progress card */
+.progress-card{padding:22px}
+.progress-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.progress-feature{min-width:0;min-height:142px;padding:14px 11px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;border:1px solid #173b61;border-radius:14px;background:linear-gradient(145deg,rgba(10,31,57,.92),rgba(5,17,34,.96));transition:transform .25s,border-color .25s,box-shadow .25s}
+.progress-feature:hover{transform:translateY(-4px);border-color:#16baff;box-shadow:0 8px 24px #087bff24}
+.progress-feature .timeline-icon{margin:0;width:45px;height:45px;flex:0 0 45px;font-size:18px;color:#eaf6ff;border-color:#1a5685;background:linear-gradient(145deg,#0d3154,#081a30)}
+.progress-feature strong{font:700 12px/1.35 "DM Sans",sans-serif;color:#eff7ff}
+.progress-feature small{font:400 10px/1.45 "DM Sans",sans-serif;color:#9db2ce}
+.progress-card .progress-feature-grid{margin:0}
+.focus-panel .focus-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 10px}
+.focus-panel .focus-list li{min-height:56px;padding:10px 8px 10px 30px;display:flex;align-items:center;border:1px solid #173b61;border-radius:11px;background:linear-gradient(145deg,#0b2340,#07162a);font-size:11px;line-height:1.35}
+.focus-panel .focus-list li:before{left:8px;top:50%;transform:translateY(-50%);width:16px;height:16px;font-size:10px}
+@media(max-width:900px){.progress-feature-grid{gap:9px}.progress-feature{min-height:130px;padding:11px 8px}.progress-feature strong{font-size:11px}.progress-feature small{font-size:9px}}
+@media(max-width:680px){.progress-card{padding:14px}.progress-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.progress-feature{min-height:126px}.progress-feature strong{font-size:11px}.progress-feature small{font-size:9px}.focus-panel .focus-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
